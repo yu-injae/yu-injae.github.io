@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Yoo Injae — Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Noto+Sans+KR:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #fbf6ee;
+    --sand: #f3e7d6;
+    --honey: #e8b86d;
+    --amber: #c98a3d;
+    --ink: #3d3128;
+    --muted: #8a7a6b;
+    --line: rgba(120, 90, 60, 0.14);
+    --header-h: 72px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; scroll-padding-top: var(--header-h); }
+  body {
+    font-family: 'Noto Sans KR', sans-serif;
+    font-weight: 300;
+    color: var(--ink);
+    background: var(--cream);
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* 햇살 분위기 배경 */
+  .sunlight {
+    position: fixed; inset: 0; z-index: -1; pointer-events: none;
+    background:
+      radial-gradient(ellipse 60% 50% at 85% 0%, rgba(255, 214, 150, 0.55), transparent 70%),
+      radial-gradient(ellipse 50% 60% at 0% 100%, rgba(243, 214, 180, 0.45), transparent 70%),
+      linear-gradient(180deg, #fdf8f0 0%, #f8eee0 100%);
+  }
+  .sunlight::after {            /* 창문으로 들어오는 빛줄기 */
+    content: ""; position: absolute; top: -20%; right: -10%;
+    width: 70%; height: 140%;
+    background: repeating-linear-gradient(115deg,
+      rgba(255, 236, 200, 0.0) 0 60px,
+      rgba(255, 236, 200, 0.28) 60px 140px);
+    filter: blur(28px);
+    transform: rotate(-4deg);
+    animation: drift 14s ease-in-out infinite alternate;
+  }
+  @keyframes drift { from { opacity: .7; transform: rotate(-4deg) translateX(0); } to { opacity: 1; transform: rotate(-3deg) translateX(-30px); } }
+
+  /* 헤더 */
+  header {
+    position: fixed; top: 0; left: 0; right: 0; height: var(--header-h); z-index: 10;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 6vw;
+    background: rgba(251, 246, 238, 0.72);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--line);
+  }
+  .logo {
+    font-family: 'Cormorant Garamond', serif; font-size: 1.6rem; font-weight: 500;
+    letter-spacing: .02em; color: var(--ink); text-decoration: none;
+  }
+  .logo span { color: var(--amber); }
+  nav { display: flex; gap: 2.4rem; }
+  nav a {
+    font-family: 'Cormorant Garamond', serif; font-size: 1.15rem;
+    color: var(--muted); text-decoration: none; letter-spacing: .08em;
+    position: relative; transition: color .3s;
+  }
+  nav a::after {
+    content: ""; position: absolute; left: 0; bottom: -4px; height: 1px; width: 0;
+    background: var(--amber); transition: width .3s;
+  }
+  nav a:hover, nav a.active { color: var(--ink); }
+  nav a:hover::after, nav a.active::after { width: 100%; }
+
+  /* 메인 레이아웃: 좌측 사진 고정 + 우측 콘텐츠 */
+  .layout {
+    display: grid; grid-template-columns: minmax(280px, 38%) 1fr;
+    min-height: 100vh; padding-top: var(--header-h);
+  }
+  .photo-side {
+    position: sticky; top: var(--header-h); height: calc(100vh - var(--header-h));
+    padding: 5vh 3vw 5vh 6vw; display: flex; flex-direction: column; justify-content: center;
+  }
+  .photo-frame {
+    position: relative; width: 100%; aspect-ratio: 3 / 4; max-height: 70vh;
+    border-radius: 200px 200px 16px 16px; overflow: hidden;
+    background: linear-gradient(160deg, #f1dcc0, #e6c9a3);
+    box-shadow: 0 30px 60px -20px rgba(160, 110, 50, 0.35);
+  }
+  .photo-frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .photo-frame::after {         /* 사진 위 따뜻한 빛 */
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background: linear-gradient(200deg, rgba(255, 220, 160, 0.35), transparent 55%);
+    mix-blend-mode: soft-light;
+  }
+  .photo-placeholder {
+    position: absolute; inset: 0; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; gap: .6rem;
+    color: rgba(110, 80, 50, 0.55); font-size: .9rem; letter-spacing: .1em;
+  }
+  .photo-placeholder svg { width: 64px; height: 64px; opacity: .5; }
+  .photo-caption {
+    margin-top: 1.4rem; font-family: 'Cormorant Garamond', serif; font-style: italic;
+    color: var(--muted); font-size: 1.05rem;
+  }
+
+  .content-side { padding: 0 6vw 10vh 3vw; }
+  section { min-height: calc(100vh - var(--header-h)); padding: 12vh 0 6vh; border-bottom: 1px solid var(--line); }
+  section:last-child { border-bottom: none; }
+  .eyebrow {
+    font-family: 'Cormorant Garamond', serif; font-size: 1rem; letter-spacing: .3em;
+    text-transform: uppercase; color: var(--amber); margin-bottom: 1rem;
+  }
+  h1 {
+    font-family: 'Cormorant Garamond', serif; font-weight: 400;
+    font-size: clamp(2.8rem, 6vw, 4.8rem); line-height: 1.1; margin-bottom: .4rem;
+  }
+  h1 .ko { display: block; font-family: 'Noto Sans KR', sans-serif; font-size: 1.1rem; font-weight: 400; color: var(--muted); letter-spacing: .4em; margin-top: 1rem; }
+  h2 { font-family: 'Cormorant Garamond', serif; font-weight: 400; font-size: clamp(2.2rem, 4vw, 3.2rem); margin-bottom: 2.4rem; }
+
+  .intro { max-width: 520px; margin: 2.4rem 0 3rem; color: #5c4d40; }
+  .keyword { font-weight: 500; color: var(--amber); }
+  .info-list { list-style: none; display: grid; gap: 1rem; max-width: 460px; }
+  .info-list li {
+    display: grid; grid-template-columns: 110px 1fr; align-items: baseline;
+    padding-bottom: .9rem; border-bottom: 1px dashed var(--line);
+  }
+  .info-list .label { font-family: 'Cormorant Garamond', serif; font-size: 1.05rem; letter-spacing: .12em; color: var(--muted); }
+  .info-list a { color: var(--ink); text-decoration: none; }
+  .info-list a:hover { color: var(--amber); }
+
+  /* Career 타임라인 */
+  .timeline { list-style: none; border-left: 1px solid var(--honey); padding-left: 2rem; display: grid; gap: 2.6rem; }
+  .timeline li { position: relative; }
+  .timeline li::before {
+    content: ""; position: absolute; left: calc(-2rem - 6px); top: .55rem;
+    width: 11px; height: 11px; border-radius: 50%; background: var(--cream); border: 2px solid var(--amber);
+  }
+  .period { font-size: .85rem; color: var(--amber); letter-spacing: .1em; }
+  .timeline h3 { font-weight: 500; font-size: 1.15rem; margin: .2rem 0; }
+  .timeline p { color: #6b5b4d; font-size: .95rem; margin-top: .7rem; max-width: 640px; }
+  .timeline h3 em { font-style: normal; font-weight: 300; font-size: .9rem; color: var(--muted); margin-left: .5rem; }
+  .timeline p strong { font-weight: 500; color: var(--ink); }
+  .total { margin: -1.4rem 0 2.6rem; color: var(--muted); }
+  .total strong { color: var(--amber); font-weight: 500; }
+
+  /* Projects 카드 */
+  .projects { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 1.6rem; }
+  .card {
+    background: rgba(255, 255, 255, 0.55); border: 1px solid var(--line); border-radius: 14px;
+    overflow: hidden; transition: transform .35s, box-shadow .35s;
+  }
+  .card:hover { transform: translateY(-6px); box-shadow: 0 24px 40px -22px rgba(160, 110, 50, 0.45); }
+  .card { display: block; color: inherit; text-decoration: none; }
+  .thumb { position: relative; aspect-ratio: 16 / 10; background: linear-gradient(135deg, #f5e3c8, #ebcfa8); overflow: hidden; }
+  .thumb img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; transition: transform .6s; }
+  .card:hover .thumb img { transform: scale(1.04); }
+  .thumb .num { position: absolute; left: 1rem; bottom: .6rem; font-family: 'Cormorant Garamond', serif; font-size: 2rem; color: rgba(255,255,255,.85); }
+  .thumb img + .num { display: none; }
+  .work-intro { max-width: 560px; margin: -1.2rem 0 2.6rem; color: #6b5b4d; }
+  .card-body .source-note { margin-top: .5rem; font-size: .82rem; color: var(--amber); font-weight: 500; }
+  .card-body .source-note::before { content: "✦ "; }
+  .tags .wa { background: var(--amber); color: #fff; }
+  .card-body { padding: 1.2rem 1.3rem 1.5rem; }
+  .card-body h3 { font-weight: 500; font-size: 1.05rem; margin-bottom: .3rem; }
+  .card-body p { color: var(--muted); font-size: .9rem; }
+  .tags { margin-top: .8rem; display: flex; flex-wrap: wrap; gap: .4rem; }
+  .tags span { font-size: .75rem; padding: .15rem .6rem; border-radius: 20px; background: var(--sand); color: #7a5a35; }
+
+  footer { padding: 3rem 0 0; color: var(--muted); font-size: .85rem; }
+
+  /* 페이드 인 */
+  .reveal { opacity: 0; transform: translateY(24px); transition: opacity .9s ease, transform .9s ease; }
+  .reveal.on { opacity: 1; transform: none; }
+
+  /* 모바일 */
+  @media (max-width: 860px) {
+    nav { gap: 1.2rem; }
+    nav a { font-size: 1rem; }
+    .layout { grid-template-columns: 1fr; }
+    .photo-side { position: relative; top: 0; height: auto; padding: 6vh 12vw 0; }
+    .content-side { padding: 0 7vw 8vh; }
+    section { min-height: auto; padding: 8vh 0 6vh; }
+  }
+</style>
+</head>
+<body>
+<div class="sunlight" aria-hidden="true"></div>
+
+<header>
+  <a class="logo" href="#about">Injae<span>.</span></a>
+  <nav>
+    <a href="#career">Career</a>
+    <a href="#about">About</a>
+    <a href="#projects">Projects</a>
+  </nav>
+</header>
+
+<div class="layout">
+  <!-- 좌측: 사진 -->
+  <aside class="photo-side">
+    <div class="photo-frame">
+      <!-- 사진 넣는 법: 같은 폴더에 profile.jpg 를 두면 자동으로 표시됩니다 -->
+      <img src="profile.jpg" alt="유인재 프로필 사진" onerror="this.remove()">
+      <div class="photo-placeholder">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg>
+        PHOTO
+      </div>
+    </div>
+    <p class="photo-caption">“In warm light, steady work.”</p>
+  </aside>
+
+  <!-- 우측: 콘텐츠 -->
+  <main class="content-side">
+    <section id="about">
+      <p class="eyebrow reveal">About Me</p>
+      <h1 class="reveal">Yoo Injae<span class="ko">유인재</span></h1>
+      <p class="intro reveal">
+        안녕하세요. 퍼블리셔 8년차 유인재입니다.<br><br>
+        우연히 팀장을 맡게 되었고, 그 시간 속에서 팀원들과의 협업과 성과, 결과물에 집중하며 노력해 왔습니다.
+        저는 <strong class="keyword">“약속”</strong>이라는 단어를 중요하게 생각합니다.
+        일상에서도 업무에서도 제 자신과 타협하지 않고, 최고의 결과물을 만들어 내려고 노력합니다.
+      </p>
+      <ul class="info-list reveal">
+        <li><span class="label">Name</span><span>유인재</span></li>
+        <li><span class="label">Birth</span><span>1995. 08. 14</span></li>
+        <li><span class="label">Phone</span><a href="tel:010-4992-5067">010-4992-5067</a></li>
+        <li><span class="label">Email</span><a href="mailto:ysj661111@naver.com">ysj661111@naver.com</a></li>
+      </ul>
+    </section>
+
+    <section id="career">
+      <p class="eyebrow reveal">Career</p>
+      <h2 class="reveal">Experience</h2>
+      <p class="total reveal">총 경력 <strong>7년 10개월</strong></p>
+      <ul class="timeline">
+        <li class="reveal">
+          <span class="period">2024. 06 — 2026. 11 · 2년 6개월</span>
+          <h3>(주)미디어코어시스템즈 <em>UI/UX 대리 · 팀장</em></h3>
+          <p>공공기관 웹 퍼블리싱 8년 차, 두 회사에서 퍼블리싱 팀장을 맡은 UI/UX 개발자입니다. 2018년부터 정부·공공기관과 협회의 대표 홈페이지, LMS, 업무시스템 57건 이상을 신규 구축부터 재구축, 운영·고도화까지 수행했습니다.</p>
+          <p>최근에는 한국주택금융공사 인터넷금융서비스(IB)를 KRDS 기반으로 퍼블리싱하며, 공공기관 홈페이지에서 쌓은 웹 표준·접근성 역량을 금융 신청 서비스로 넓혔습니다. 다단계 대출 신청 화면을 단계 표시와 카드형 입력 구조로 구현해, 복잡한 금융 절차에서도 이용자가 현재 위치를 파악하며 입력할 수 있게 했습니다.</p>
+          <p>Figma 디자인을 KRDS와 공통 컴포넌트로 재구성해 화면이 많아져도 일관된 UI를 유지합니다. 디자인 원문과 결과물을 자동으로 대조하는 검수 체계를 만들어 누락과 오타를 납품 전에 걸러냅니다.</p>
+          <div class="tags"><span>HTML5</span><span>CSS3/SCSS</span><span>JavaScript</span><span>jQuery</span><span>반응형 웹</span><span>KRDS</span><span>Figma</span><span>웹 접근성(KWCAG)</span></div>
+        </li>
+        <li class="reveal">
+          <span class="period">2020. 03 — 2024. 05 · 4년 3개월</span>
+          <h3>가피아 <em>퍼블리셔 대리 · 팀장</em></h3>
+          <p>공공기관·정부기관 웹사이트의 구축, 리뉴얼, 유지보수를 담당하는 퍼블리싱 팀(본인 포함 4명)을 이끌었습니다.</p>
+          <p><strong>팀 운영</strong> — 팀원 관리, 일정 조율, 프로젝트 진행을 총괄하며 4년간 웹사이트와 하이브리드 앱 등 약 80건의 구축·리뉴얼·유지보수를 수행했습니다. 대표, 이사, PM과 일정·범위를 조율하는 퍼블리싱 창구 역할을 맡아 프로젝트를 일정 안에 납품했습니다.</p>
+          <p><strong>공통 퍼블리싱 템플릿(CMS) 구축</strong> — 헤더, 푸터, 서브 상단, 공지사항, 갤러리, 블로그 등 공공기관 사이트에 반복되는 화면 유형을 공통 템플릿으로 미리 만들어 두었습니다. 프로젝트마다 공통 화면을 새로 작업할 필요가 없어져 퍼블리싱 일정이 단축되었고, 신입이나 중간 투입 인력도 템플릿을 기준으로 바로 작업에 들어갈 수 있어 온보딩 부담이 줄었습니다. 확보한 시간은 프로젝트별 성격과 디자인 방향을 팀원에게 설명하고 맞추는 데 써서 결과물 품질을 높였습니다.</p>
+          <p><strong>웹 접근성 인증</strong> — 웹와치, 한국디지털접근성진흥원의 웹 접근성 품질인증마크 획득을 진행했습니다.</p>
+          <div class="tags"><span>팀 리딩</span><span>공통 템플릿(CMS)</span><span>공공기관 구축</span><span>하이브리드 앱</span><span>웹 접근성 인증</span></div>
+        </li>
+        <li class="reveal">
+          <span class="period">2019. 01 — 2020. 01 · 1년 1개월</span>
+          <h3>뉴리버 <em>유지보수팀 사원</em></h3>
+          <p>기업·브랜드 웹사이트 76개의 유지보수를 담당했습니다. 바르다김선생, 죠스떡볶이, 맘스터치 등 전국 가맹점을 둔 프랜차이즈 브랜드 사이트를 주로 맡아 화면 수정과 콘텐츠 업데이트 요청을 처리했습니다.</p>
+          <p>76개 사이트의 수정 요청을 동시에 받아 우선순위를 정하고 기한 안에 반영하며, 서로 다른 구조와 코드로 만들어진 사이트를 빠르게 파악하고 기존 디자인을 해치지 않게 수정하는 유지보수 기본기를 다졌습니다. 이때 같은 작업이 반복되는 것을 경험한 것이 이후 팀장으로서 공통 템플릿(CMS)을 만드는 계기가 되었습니다.</p>
+          <div class="tags"><span>유지보수</span><span>프랜차이즈 브랜드</span></div>
+        </li>
+      </ul>
+    </section>
+
+    <section id="projects">
+      <p class="eyebrow reveal">Projects</p>
+      <h2 class="reveal">Selected Work</h2>
+      <p class="work-intro reveal">8년 동안 수많은 프로젝트를 거쳐 왔지만, 그중에서도 오랫동안 직접 관리하며 애정을 담아 만든 사이트들만 추려 소개합니다.</p>
+      <div class="projects">
+        <a class="card reveal" href="https://bank.hf.go.kr/" target="_blank" rel="noopener">
+          <div class="thumb"><img src="images/hf.jpg" alt="한국주택금융공사 인터넷금융서비스 메인 화면" onerror="this.remove()"><span class="num">01</span></div>
+          <div class="card-body">
+            <h3>한국주택금융공사 인터넷금융서비스</h3>
+            <p>KRDS 기반 UI 개편 · PC / 모바일 / 앱</p>
+            <p class="source-note">전체 퍼블리싱 소스 보유</p>
+            <div class="tags"><span>KRDS</span><span>SCSS</span><span>반응형</span></div>
+          </div>
+        </a>
+        <a class="card reveal" href="https://www.e-policy.or.kr/web/index.do" target="_blank" rel="noopener">
+          <div class="thumb"><img src="images/epolicy.jpg" alt="한국에너지정보문화재단 메인 화면" onerror="this.remove()"><span class="num">02</span></div>
+          <div class="card-body">
+            <h3>한국에너지정보문화재단</h3>
+            <p>홈페이지 구축 · 에너지 정책·데이터 시각화</p>
+            <div class="tags"><span class="wa">웹 접근성 인증</span><span>Chart.js</span><span>jQuery</span></div>
+          </div>
+        </a>
+        <a class="card reveal" href="https://www.gtrans.or.kr/web/index.do" target="_blank" rel="noopener">
+          <div class="thumb"><img src="images/gtrans.jpg" alt="경기교통공사 메인 화면" onerror="this.remove()"><span class="num">03</span></div>
+          <div class="card-body">
+            <h3>경기교통공사</h3>
+            <p>홈페이지 구축 · 교통서비스 안내</p>
+            <div class="tags"><span class="wa">웹 접근성 인증</span><span>반응형</span><span>jQuery</span></div>
+          </div>
+        </a>
+        <a class="card reveal" href="https://www.passport.go.kr/home/kor/main.do" target="_blank" rel="noopener">
+          <div class="thumb"><img src="images/passport.jpg" alt="외교부 여권안내 메인 화면" onerror="this.remove()"><span class="num">04</span></div>
+          <div class="card-body">
+            <h3>외교부 여권안내</h3>
+            <p>여권 민원 안내 누리집</p>
+            <div class="tags"><span class="wa">웹 접근성 인증</span><span>반응형</span><span>인쇄 스타일</span></div>
+          </div>
+        </a>
+        <a class="card reveal" href="https://www.welchon.com/web/index.do" target="_blank" rel="noopener">
+          <div class="thumb"><img src="images/welchon.jpg" alt="웰촌 메인 화면" onerror="this.remove()"><span class="num">05</span></div>
+          <div class="card-body">
+            <h3>웰촌</h3>
+            <p>홈페이지 구축</p>
+            <div class="tags"><span>반응형</span></div>
+          </div>
+        </a>
+        <a class="card reveal" href="https://www.pyf.or.kr/web/index.do" target="_blank" rel="noopener">
+          <div class="thumb"><img src="images/pyf.jpg" alt="평택시청소년재단 메인 화면" onerror="this.remove()"><span class="num">06</span></div>
+          <div class="card-body">
+            <h3>평택시청소년재단</h3>
+            <p>재단·시설 통합 누리집</p>
+            <div class="tags"><span>반응형</span><span>jQuery</span></div>
+          </div>
+        </a>
+        <a class="card reveal" href="https://www.keco.or.kr/web/index.do" target="_blank" rel="noopener">
+          <div class="thumb"><img src="images/keco.jpg" alt="한국환경공단 + 8개 본부 메인 화면" onerror="this.remove()"><span class="num">07</span></div>
+          <div class="card-body">
+            <h3>한국환경공단 + 8개 본부</h3>
+            <p>본사 및 8개 본부 누리집</p>
+            <div class="tags"><span class="wa">웹 접근성 인증</span><span>반응형</span></div>
+          </div>
+        </a>
+        <a class="card reveal" href="https://www.iitp.kr/web/index.do" target="_blank" rel="noopener">
+          <div class="thumb"><img src="images/iitp.jpg" alt="정보통신기획평가원 메인 화면" onerror="this.remove()"><span class="num">08</span></div>
+          <div class="card-body">
+            <h3>정보통신기획평가원</h3>
+            <p>ICT R&D 기관 누리집</p>
+            <div class="tags"><span class="wa">웹 접근성 인증</span><span>반응형</span><span>통합검색</span></div>
+          </div>
+        </a>
+        <a class="card reveal" href="https://www.yiyf.or.kr/" target="_blank" rel="noopener">
+          <div class="thumb"><img src="images/yiyf.jpg" alt="용인시청소년미래재단 메인 화면" onerror="this.remove()"><span class="num">09</span></div>
+          <div class="card-body">
+            <h3>용인시청소년미래재단</h3>
+            <p>청소년 시설 통합 누리집</p>
+            <div class="tags"><span>rwdImageMaps</span><span>반응형</span></div>
+          </div>
+        </a>
+      </div>
+      <footer>© 2026 Yoo Injae. All rights reserved.</footer>
+    </section>
+  </main>
+</div>
+
+<script>
+  // 스크롤 시 부드럽게 나타나기
+  const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && e.target.classList.add('on')), { threshold: .15 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  // 현재 섹션에 맞춰 헤더 메뉴 강조
+  const links = document.querySelectorAll('nav a');
+  const spy = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) links.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + e.target.id));
+  }), { rootMargin: '-45% 0px -50% 0px' });
+  document.querySelectorAll('section').forEach(s => spy.observe(s));
+</script>
+</body>
+</html>
