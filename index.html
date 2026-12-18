@@ -360,5 +360,20 @@
   }), { rootMargin: '-45% 0px -50% 0px' });
   document.querySelectorAll('section').forEach(s => spy.observe(s));
 </script>
+<script>
+  // 우클릭 · 개발자도구 단축키 차단
+  (function () {
+    var msg = '소스를 직접적으로 확인은 불가합니다.';
+    document.addEventListener('contextmenu', function (e) { e.preventDefault(); alert(msg); });
+    document.addEventListener('keydown', function (e) {
+      var k = (e.key || '').toUpperCase();
+      var blocked = e.key === 'F12' ||
+        (e.ctrlKey && e.shiftKey && ['I', 'J', 'C'].indexOf(k) > -1) ||
+        (e.metaKey && e.altKey && ['I', 'J', 'C'].indexOf(k) > -1) ||
+        ((e.ctrlKey || e.metaKey) && k === 'U');
+      if (blocked) { e.preventDefault(); e.stopPropagation(); alert(msg); }
+    }, true);
+  })();
+</script>
 </body>
 </html>
